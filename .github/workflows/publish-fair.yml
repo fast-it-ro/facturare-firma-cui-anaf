@@ -1,0 +1,38 @@
+# Signs each GitHub release and publishes its metadata to FAIR (fair.pm), the federated WordPress plugin directory.
+# The release must carry facturare-firma-cui-anaf.zip (plugin folder facturare-firma-cui-anaf/ inside).
+# `gh release create` uploads assets before publishing, so the zip is there when this runs.
+name: Publish FAIR metadata
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Release tag, for example v1.2.3
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Publish to FAIR
+        # fairpm/fair-pulse v1, pinned
+        uses: fairpm/fair-pulse@1afe42cbd3df2e6c171e388cba77ec74f40f9f6e
+        with:
+          version: ${{ inputs.version || github.event.release.tag_name }}
+          artifact-name: facturare-firma-cui-anaf.zip
+          upload-metadata: 'true'
+        env:
+          FAIR_VERIFICATION_KEY_PRIVATE: ${{ secrets.FAIR_VERIFICATION_KEY_PRIVATE }}
+          FAIR_VERIFICATION_KEY_PUBLIC: ${{ secrets.FAIR_VERIFICATION_KEY_PUBLIC }}
+          FAIR_DID: ${{ vars.FAIR_DID }}
