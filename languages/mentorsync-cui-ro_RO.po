@@ -1,0 +1,109 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: MentorSync CUI 1.2.0\n"
+"Language: ro_RO\n"
+"MIME-Version: 1.0\n"
+"PO-Revision-Date: 2026-12-17 12:00+0200\n"
+"Last-Translator: MentorSync\n"
+"Language-Team: Romanian\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : (n==0 || (n%100 > 0 && n%100 < 20)) ? 1 : 2);\n"
+"X-Domain: mentorsync-cui\n"
+
+#, php-format
+msgid "The CUI %s is not valid. Please check the digits."
+msgstr "CUI-ul %s nu este valid. Verifică cifrele."
+
+#, php-format
+msgid "ANAF has no company with the CUI %s."
+msgstr "ANAF nu are nicio firmă cu CUI-ul %s."
+
+#, php-format
+msgid "The company %s has been dissolved."
+msgstr "Firma %s este radiată."
+
+#, php-format
+msgid "The company %s is listed as tax-inactive by ANAF."
+msgstr "Firma %s figurează ca inactivă fiscal la ANAF."
+
+msgid "Company CUI (only for an invoice to a company)"
+msgstr "CUI firmă (doar pentru factură pe firmă)"
+
+msgid "Only for an invoice to a company"
+msgstr "Doar pentru factură pe firmă"
+
+msgid "Looking up the company at ANAF…"
+msgstr "Caut firma la ANAF…"
+
+msgid "Found at ANAF:"
+msgstr "Găsit la ANAF:"
+
+msgid "ANAF is not answering right now. You can still place the order."
+msgstr "ANAF nu răspunde acum. Poți continua comanda."
+
+msgid "Too many lookups. Please try again in a few minutes."
+msgstr "Prea multe căutări. Încearcă din nou peste câteva minute."
+
+msgid "Company details (ANAF)"
+msgstr "Date firmă (ANAF)"
+
+msgid "Not checked: ANAF did not answer when the order was placed."
+msgstr "Neverificat: ANAF nu a răspuns la plasarea comenzii."
+
+msgid "Not VAT registered"
+msgstr "Neplătitor de TVA"
+
+msgid "VAT registered"
+msgstr "Plătitor de TVA"
+
+msgid "Tax-inactive at ANAF"
+msgstr "Inactiv fiscal la ANAF"
+
+#, php-format
+msgid "Checked at ANAF on %s"
+msgstr "Verificat la ANAF pe %s"
+
+msgid "Company CUI from ANAF"
+msgstr "CUI firmă din ANAF"
+
+msgid "The customer types the CUI; the company name, trade register number and registered address come from ANAF's public service. Dissolved companies are always refused."
+msgstr "Clientul scrie CUI-ul, iar denumirea, Reg. Com. și sediul vin din serviciul public ANAF. Firmele radiate sunt refuzate întotdeauna."
+
+msgid "Tax-inactive companies"
+msgstr "Firme inactive fiscal"
+
+msgid "Refuse the order if ANAF lists the company as tax-inactive"
+msgstr "Refuză comanda dacă firma figurează ca inactivă la ANAF"
+
+msgid "MentorSync key (optional)"
+msgstr "Cheie MentorSync (opțional)"
+
+msgid "Without a key, data comes straight from ANAF, which is sometimes slow or down. With a key, lookups go through MentorSync: cached answers, and data kept when ANAF is down. If that service cannot be used, the plugin asks ANAF directly."
+msgstr "Fără cheie, datele vin direct de la ANAF, care uneori răspunde greu sau deloc. Cu o cheie, căutarea trece prin MentorSync: răspuns din cache, date păstrate când ANAF nu merge și câmpuri în plus. Dacă serviciul nu poate fi folosit, pluginul întreabă ANAF direct."
+
+msgid "Try the demo and request a key"
+msgstr "Încearcă demo-ul și cere o cheie"
+
+msgid "the key is not recognised"
+msgstr "cheia nu este recunoscută"
+
+msgid "the key's monthly limit has been reached"
+msgstr "limita lunară a cheii a fost atinsă"
+
+#, php-format
+msgid "The last lookup through MentorSync (%1$s) failed: %2$s. ANAF was used directly."
+msgstr "Ultima căutare prin MentorSync (%1$s) nu a mers: %2$s. S-a folosit ANAF direct."
+
+msgid "Company CUI"
+msgstr "CUI firmă"
+
+msgid "Trade register:"
+msgstr "Reg. Com.:"
+
+msgid "Trade register"
+msgstr "Reg. Com."
+
+#, php-format
+msgid "code %d"
+msgstr "cod %d"
