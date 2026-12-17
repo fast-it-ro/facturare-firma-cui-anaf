@@ -107,3 +107,11 @@ msgstr "Reg. Com."
 #, php-format
 msgid "code %d"
 msgstr "cod %d"
+
+#. Plugin Name of the plugin
+msgid "Facturare pe firmă cu CUI din ANAF for WooCommerce"
+msgstr "Facturare pe firmă cu CUI din ANAF pentru WooCommerce"
+
+#. Description of the plugin
+msgid "Romanian company lookup for WooCommerce checkout: the customer types the CUI, and the company name, trade register number and registered address are filled in from ANAF's public service. Wrong CUIs and dissolved companies are refused."
+msgstr "Clientul scrie CUI-ul la checkout, iar denumirea firmei, Reg. Com. și sediul social se completează automat din ANAF. CUI-urile greșite și firmele radiate sunt refuzate."

@@ -4,7 +4,7 @@ Tags: facturare, cui, anaf, persoana juridica, woocommerce
 Requires at least: 6.4
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.2.1
+Stable tag: 1.2.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -12,7 +12,7 @@ The customer types the company's CUI at checkout; the company name, trade regist
 
 == Description ==
 
-For shops in Romania that issue invoices to companies (factură pe firmă / persoană juridică). Made by MentorSync.
+For online shops in Romania that issue invoices to companies (factură pe firmă, persoană juridică). The customer types only the CUI (cod fiscal / CIF), and the company details (date firmă) come from ANAF's public service: no typos, no reissued invoices. Made by MentorSync.
 
 * A "Company CUI" field on both the classic and the block checkout.
 * The CUI's control digit is checked before any lookup.
@@ -24,7 +24,7 @@ For shops in Romania that issue invoices to companies (factură pe firmă / pers
 
 The company data saved on each order (`_mentorsync_cui`, `_mentorsync_vat_code`, `_mentorsync_regcom`, `_mentorsync_vat_payer`) can be read by invoicing or accounting software.
 
-Interface in English and Romanian.
+Interface in English and Romanian (română).
 
 = Pe scurt, în română =
 
@@ -62,6 +62,9 @@ The CUI is still checked for a valid control digit, the order goes through, and 
 No. The company name follows the CUI; address fields are filled in only when they are empty.
 
 == Changelog ==
+
+= 1.2.2 =
+* Plugin description in the plugin header is translated; longer readme.
 
 = 1.2.1 =
 * Plugin name in Romanian, so shops find it by what they search for.
