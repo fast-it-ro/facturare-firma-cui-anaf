@@ -1,32 +1,34 @@
 # Facturare pe firmă cu CUI din ANAF for WooCommerce
 
-Romanian company lookup for WooCommerce checkout. The customer types the company's CUI; the company name, trade register number (Reg. Com.) and registered address are filled in from ANAF's public web service.
+Clientul scrie CUI-ul firmei la checkout, iar **denumirea firmei, Reg. Com. și sediul social se completează automat din serviciul public ANAF**. CUI-urile greșite și firmele radiate sunt refuzate.
 
-*Pe scurt: clientul scrie CUI-ul la checkout, iar denumirea firmei, Reg. Com. și sediul se completează din serviciul public ANAF. CUI-urile greșite și firmele radiate sunt refuzate.*
+- Funcționează pe **checkout-ul cu blocuri** și pe cel clasic (`[woocommerce_checkout]`).
+- Verifică cifra de control a CUI-ului înainte de orice căutare.
+- Refuză CUI-urile greșite și firmele radiate; opțional și firmele inactive fiscal.
+- Nu suprascrie adresa scrisă de client: completează doar câmpurile goale.
+- Dacă ANAF nu răspunde, comanda merge mai departe și este marcată „neverificat”.
+- CUI-ul (cu RO pentru plătitorii de TVA) și Reg. Com. apar în comandă, în admin și în e-mailuri.
+- Datele firmei rămân pe comandă (`_mentorsync_cui`, `_mentorsync_vat_code`, `_mentorsync_regcom`, `_mentorsync_vat_payer`), pentru programul de facturare sau de contabilitate.
+- Compatibil HPOS. Interfață în română și engleză.
+- Fără cont. Opțional, o [cheie MentorSync](https://mentorsync.ro/date-firme) trimite căutările printr-un API cu cache, care răspunde și când ANAF nu merge.
 
-- Works on the **block checkout** and the classic `[woocommerce_checkout]` shortcode.
-- Checks the CUI control digit before any lookup.
-- Refuses wrong CUIs and dissolved (radiată) companies; optionally tax-inactive ones too.
-- Never overwrites an address the customer typed: only empty fields are filled.
-- If ANAF is down, the order still goes through and is marked "not checked".
-- Shows the CUI (with RO for VAT payers) and Reg. Com. on the order, in the admin and in e-mails.
-- Saves the company data on the order (`_mentorsync_cui`, `_mentorsync_vat_code`, `_mentorsync_regcom`, `_mentorsync_vat_payer`) for invoicing or accounting software.
-- HPOS compatible. English and Romanian interface.
-- No account needed. An optional [MentorSync key](https://mentorsync.ro/date-firme) sends lookups through a cached API that keeps answering when ANAF is down.
+**Demo căutare firmă:** https://mentorsync.ro/date-firme
 
-**Live demo of the lookup:** https://mentorsync.ro/date-firme
+## Instalare
 
-## Install
+Din WordPress.org, după aprobare (`facturare-firma-cui-anaf`), sau descarcă arhiva zip din [Releases](../../releases) și încarc-o în WordPress la Module > Adaugă > Încarcă modul. Setări: WooCommerce > Setări > Avansat > CUI firmă.
 
-Install from WordPress.org once approved (slug `facturare-firma-cui-anaf`), or download the zip from [Releases](../../releases) and upload it in WordPress under Plugins > Add New > Upload. Settings: WooCommerce > Settings > Advanced > Company CUI.
+Necesită WordPress 6.4+, WooCommerce 8.9+, PHP 7.4+.
 
-Requires WordPress 6.4+, WooCommerce 8.9+, PHP 7.4+.
+## Servicii externe
 
-## External services
+- **ANAF** (implicit): CUI-ul și data zilei merg la `https://webservicesp.anaf.ro/api/PlatitorTvaRest/v9/tva`. Nu se trimit alte date ale clientului.
+- **API MentorSync** (doar cu cheie): CUI-ul și cheia merg la `https://api.mentorsync.ro/v1/firme/{cui}`, operat de MULTIFACTUUM SRL.
 
-- **ANAF** (default): the CUI and today's date go to `https://webservicesp.anaf.ro/api/PlatitorTvaRest/v9/tva`. Nothing else about the customer is sent.
-- **MentorSync API** (only with a key): the CUI and the key go to `https://api.mentorsync.ro/v1/firme/{cui}`, run by MULTIFACTUUM SRL.
+## English
 
-## License
+WooCommerce checkout field for Romanian shops: the customer types the company's CUI and the company name, trade register number and address are filled in from ANAF. Works on block and classic checkout.
 
-GPL-2.0-or-later. Made by [MentorSync](https://mentorsync.ro/).
+## Licență
+
+GPL-2.0-or-later. Realizat de [MentorSync](https://mentorsync.ro/).
