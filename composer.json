@@ -1,0 +1,12 @@
+{
+    "name": "mentorsync/facturare-firma-cui-anaf",
+    "description": "Facturare pe firmă cu CUI din ANAF pentru WooCommerce: denumirea firmei, Reg. Com. și sediul se completează automat la checkout din serviciul public ANAF.",
+    "type": "wordpress-plugin",
+    "keywords": ["woocommerce", "wordpress", "cui", "anaf", "romania", "facturare", "persoana juridica", "checkout", "cif"],
+    "homepage": "https://mentorsync.ro/date-firme",
+    "license": "GPL-2.0-or-later",
+    "authors": [{"name": "MentorSync", "homepage": "https://mentorsync.ro/"}],
+    "support": {"issues": "https://github.com/gondas33/facturare-firma-cui-anaf/issues", "source": "https://github.com/gondas33/facturare-firma-cui-anaf"},
+    "require": {"php": ">=7.4", "composer/installers": "^1.0 || ^2.0"},
+    "extra": {"installer-name": "facturare-firma-cui-anaf"}
+}
