@@ -41,7 +41,7 @@ final class MentorSync_CUI_Checkout {
 		}
 		if ( ! MentorSync_CUI_Anaf::is_valid( $value ) ) {
 			/* translators: %s: the CUI the customer typed */
-			return sprintf( __( 'The CUI %s is not valid. Please check the digits.', 'mentorsync-cui' ), $value );
+			return sprintf( __( 'The CUI %s is not valid. Please check the digits.', 'facturare-firma-cui-anaf' ), $value );
 		}
 		$company = MentorSync_CUI_Anaf::lookup( $value );
 		if ( is_wp_error( $company ) ) {
@@ -49,15 +49,15 @@ final class MentorSync_CUI_Checkout {
 		}
 		if ( null === $company ) {
 			/* translators: %s: CUI */
-			return sprintf( __( 'ANAF has no company with the CUI %s.', 'mentorsync-cui' ), $value );
+			return sprintf( __( 'ANAF has no company with the CUI %s.', 'facturare-firma-cui-anaf' ), $value );
 		}
 		if ( $company['deleted'] ) {
 			/* translators: %s: company name */
-			return sprintf( __( 'The company %s has been dissolved.', 'mentorsync-cui' ), $company['name'] );
+			return sprintf( __( 'The company %s has been dissolved.', 'facturare-firma-cui-anaf' ), $company['name'] );
 		}
 		if ( $company['inactive'] && 'yes' === get_option( self::OPT_INACTIVE, 'no' ) ) {
 			/* translators: %s: company name */
-			return sprintf( __( 'The company %s is listed as tax-inactive by ANAF.', 'mentorsync-cui' ), $company['name'] );
+			return sprintf( __( 'The company %s is listed as tax-inactive by ANAF.', 'facturare-firma-cui-anaf' ), $company['name'] );
 		}
 		return '';
 	}
@@ -94,8 +94,8 @@ final class MentorSync_CUI_Checkout {
 		woocommerce_register_additional_checkout_field(
 			array(
 				'id'                => self::BLOCK_FIELD,
-				'label'             => __( 'Company CUI', 'mentorsync-cui' ),
-				'optionalLabel'     => __( 'Company CUI (only for an invoice to a company)', 'mentorsync-cui' ),
+				'label'             => __( 'Company CUI', 'facturare-firma-cui-anaf' ),
+				'optionalLabel'     => __( 'Company CUI (only for an invoice to a company)', 'facturare-firma-cui-anaf' ),
 				'location'          => 'contact',
 				'type'              => 'text',
 				'required'          => false,
@@ -131,8 +131,8 @@ final class MentorSync_CUI_Checkout {
 
 	public static function classic_field( $fields ) {
 		$fields[ self::CLASSIC_FIELD ] = array(
-			'label'       => __( 'Company CUI', 'mentorsync-cui' ),
-			'placeholder' => __( 'Only for an invoice to a company', 'mentorsync-cui' ),
+			'label'       => __( 'Company CUI', 'facturare-firma-cui-anaf' ),
+			'placeholder' => __( 'Only for an invoice to a company', 'facturare-firma-cui-anaf' ),
 			'required'    => false,
 			'class'       => array( 'form-row-wide' ),
 			'priority'    => 31,
@@ -163,16 +163,16 @@ final class MentorSync_CUI_Checkout {
 		if ( ! function_exists( 'is_checkout' ) || ! is_checkout() ) {
 			return;
 		}
-		wp_enqueue_script( 'mentorsync-cui', MENTORSYNC_CUI_URL . 'assets/checkout.js', array( 'wp-data' ), MENTORSYNC_CUI_VERSION, true );
+		wp_enqueue_script( 'facturare-firma-cui-anaf', MENTORSYNC_CUI_URL . 'assets/checkout.js', array( 'wp-data' ), MENTORSYNC_CUI_VERSION, true );
 		wp_localize_script(
-			'mentorsync-cui',
+			'facturare-firma-cui-anaf',
 			'MentorSyncCUI',
 			array(
 				'url'      => admin_url( 'admin-ajax.php' ),
 				'nonce'    => wp_create_nonce( 'mentorsync_cui' ),
-				'checking' => __( 'Looking up the company at ANAF…', 'mentorsync-cui' ),
-				'found'    => __( 'Found at ANAF:', 'mentorsync-cui' ),
-				'down'     => __( 'ANAF is not answering right now. You can still place the order.', 'mentorsync-cui' ),
+				'checking' => __( 'Looking up the company at ANAF…', 'facturare-firma-cui-anaf' ),
+				'found'    => __( 'Found at ANAF:', 'facturare-firma-cui-anaf' ),
+				'down'     => __( 'ANAF is not answering right now. You can still place the order.', 'facturare-firma-cui-anaf' ),
 			)
 		);
 	}
@@ -185,7 +185,7 @@ final class MentorSync_CUI_Checkout {
 		$key   = 'mscui_ip_' . md5( $ip );
 		$count = (int) get_transient( $key );
 		if ( $count >= 20 ) {
-			wp_send_json_error( array( 'message' => __( 'Too many lookups. Please try again in a few minutes.', 'mentorsync-cui' ) ), 429 );
+			wp_send_json_error( array( 'message' => __( 'Too many lookups. Please try again in a few minutes.', 'facturare-firma-cui-anaf' ) ), 429 );
 		}
 		set_transient( $key, $count + 1, 10 * MINUTE_IN_SECONDS );
 
@@ -215,20 +215,20 @@ final class MentorSync_CUI_Checkout {
 		}
 		$code    = $order->get_meta( '_mentorsync_vat_code' ) ? $order->get_meta( '_mentorsync_vat_code' ) : $cui;
 		$checked = $order->get_meta( '_mentorsync_anaf_checked' );
-		echo '<p><strong>' . esc_html__( 'Company details (ANAF)', 'mentorsync-cui' ) . '</strong><br>';
-		echo esc_html__( 'CUI:', 'mentorsync-cui' ) . ' ' . esc_html( $code ) . '<br>';
+		echo '<p><strong>' . esc_html__( 'Company details (ANAF)', 'facturare-firma-cui-anaf' ) . '</strong><br>';
+		echo esc_html__( 'CUI:', 'facturare-firma-cui-anaf' ) . ' ' . esc_html( $code ) . '<br>';
 		if ( $order->get_meta( '_mentorsync_regcom' ) ) {
-			echo esc_html__( 'Trade register:', 'mentorsync-cui' ) . ' ' . esc_html( $order->get_meta( '_mentorsync_regcom' ) ) . '<br>';
+			echo esc_html__( 'Trade register:', 'facturare-firma-cui-anaf' ) . ' ' . esc_html( $order->get_meta( '_mentorsync_regcom' ) ) . '<br>';
 		}
 		if ( 'no' === $checked ) {
-			echo '<em>' . esc_html__( 'Not checked: ANAF did not answer when the order was placed.', 'mentorsync-cui' ) . '</em>';
+			echo '<em>' . esc_html__( 'Not checked: ANAF did not answer when the order was placed.', 'facturare-firma-cui-anaf' ) . '</em>';
 		} else {
-			echo esc_html( 'yes' === $order->get_meta( '_mentorsync_vat_payer' ) ? __( 'VAT registered', 'mentorsync-cui' ) : __( 'Not VAT registered', 'mentorsync-cui' ) );
+			echo esc_html( 'yes' === $order->get_meta( '_mentorsync_vat_payer' ) ? __( 'VAT registered', 'facturare-firma-cui-anaf' ) : __( 'Not VAT registered', 'facturare-firma-cui-anaf' ) );
 			if ( 'yes' === $order->get_meta( '_mentorsync_inactive' ) ) {
-				echo '<br><strong style="color:#b32d2e">' . esc_html__( 'Tax-inactive at ANAF', 'mentorsync-cui' ) . '</strong>';
+				echo '<br><strong style="color:#b32d2e">' . esc_html__( 'Tax-inactive at ANAF', 'facturare-firma-cui-anaf' ) . '</strong>';
 			}
 			/* translators: %s: date */
-			echo '<br><small>' . esc_html( sprintf( __( 'Checked at ANAF on %s', 'mentorsync-cui' ), $checked ) ) . '</small>';
+			echo '<br><small>' . esc_html( sprintf( __( 'Checked at ANAF on %s', 'facturare-firma-cui-anaf' ), $checked ) ) . '</small>';
 		}
 		echo '</p>';
 	}
@@ -239,12 +239,12 @@ final class MentorSync_CUI_Checkout {
 		}
 		$code = $order->get_meta( '_mentorsync_vat_code' ) ? $order->get_meta( '_mentorsync_vat_code' ) : $order->get_meta( '_mentorsync_cui' );
 		$fields['mentorsync_cui'] = array(
-			'label' => __( 'CUI', 'mentorsync-cui' ),
+			'label' => __( 'CUI', 'facturare-firma-cui-anaf' ),
 			'value' => $code,
 		);
 		if ( $order->get_meta( '_mentorsync_regcom' ) ) {
 			$fields['mentorsync_regcom'] = array(
-				'label' => __( 'Trade register', 'mentorsync-cui' ),
+				'label' => __( 'Trade register', 'facturare-firma-cui-anaf' ),
 				'value' => $order->get_meta( '_mentorsync_regcom' ),
 			);
 		}
@@ -254,7 +254,7 @@ final class MentorSync_CUI_Checkout {
 	/* ---------- Settings: WooCommerce > Settings > Advanced > CUI firmă ---------- */
 
 	public static function settings_section( $sections ) {
-		$sections['mentorsync_cui'] = __( 'Company CUI', 'mentorsync-cui' );
+		$sections['mentorsync_cui'] = __( 'Company CUI', 'facturare-firma-cui-anaf' );
 		return $sections;
 	}
 
@@ -264,20 +264,20 @@ final class MentorSync_CUI_Checkout {
 		}
 		return array(
 			array(
-				'title' => __( 'Company CUI from ANAF', 'mentorsync-cui' ),
+				'title' => __( 'Company CUI from ANAF', 'facturare-firma-cui-anaf' ),
 				'type'  => 'title',
-				'desc'  => __( 'The customer types the CUI; the company name, trade register number and registered address come from ANAF\'s public service. Dissolved companies are always refused.', 'mentorsync-cui' ),
+				'desc'  => __( 'The customer types the CUI; the company name, trade register number and registered address come from ANAF\'s public service. Dissolved companies are always refused.', 'facturare-firma-cui-anaf' ),
 				'id'    => 'mentorsync_cui_title',
 			),
 			array(
-				'title'   => __( 'Tax-inactive companies', 'mentorsync-cui' ),
-				'desc'    => __( 'Refuse the order if ANAF lists the company as tax-inactive', 'mentorsync-cui' ),
+				'title'   => __( 'Tax-inactive companies', 'facturare-firma-cui-anaf' ),
+				'desc'    => __( 'Refuse the order if ANAF lists the company as tax-inactive', 'facturare-firma-cui-anaf' ),
 				'id'      => self::OPT_INACTIVE,
 				'type'    => 'checkbox',
 				'default' => 'no',
 			),
 			array(
-				'title'    => __( 'MentorSync key (optional)', 'mentorsync-cui' ),
+				'title'    => __( 'MentorSync key (optional)', 'facturare-firma-cui-anaf' ),
 				'desc'     => self::api_key_desc(),
 				'id'       => 'mentorsync_cui_api_key',
 				'type'     => 'password',
@@ -292,18 +292,18 @@ final class MentorSync_CUI_Checkout {
 	}
 
 	private static function api_key_desc() {
-		$desc = __( 'Without a key, data comes straight from ANAF, which is sometimes slow or down. With a key, lookups go through MentorSync: cached answers, and data kept when ANAF is down. If that service cannot be used, the plugin asks ANAF directly.', 'mentorsync-cui' );
-		$desc .= ' <a href="https://mentorsync.ro/date-firme?utm_source=plugin&amp;utm_medium=cui&amp;utm_campaign=cheie" target="_blank" rel="noopener">' . esc_html__( 'Try the demo and request a key', 'mentorsync-cui' ) . '</a>';
+		$desc = __( 'Without a key, data comes straight from ANAF, which is sometimes slow or down. With a key, lookups go through MentorSync: cached answers, and data kept when ANAF is down. If that service cannot be used, the plugin asks ANAF directly.', 'facturare-firma-cui-anaf' );
+		$desc .= ' <a href="https://mentorsync.ro/date-firme?utm_source=plugin&amp;utm_medium=cui&amp;utm_campaign=cheie" target="_blank" rel="noopener">' . esc_html__( 'Try the demo and request a key', 'facturare-firma-cui-anaf' ) . '</a>';
 		$status = get_option( 'mentorsync_cui_api_status' );
 		if ( is_array( $status ) && get_option( 'mentorsync_cui_api_key' ) ) {
 			$why = array(
-				401 => __( 'the key is not recognised', 'mentorsync-cui' ),
-				429 => __( 'the key\'s monthly limit has been reached', 'mentorsync-cui' ),
+				401 => __( 'the key is not recognised', 'facturare-firma-cui-anaf' ),
+				429 => __( 'the key\'s monthly limit has been reached', 'facturare-firma-cui-anaf' ),
 			);
 			$reason = isset( $why[ $status['code'] ] ) ? $why[ $status['code'] ] : /* translators: %d: HTTP status code */
-				sprintf( __( 'code %d', 'mentorsync-cui' ), $status['code'] );
+				sprintf( __( 'code %d', 'facturare-firma-cui-anaf' ), $status['code'] );
 			/* translators: 1: date and time, 2: reason */
-			$desc .= '<br><strong style="color:#b32d2e">' . esc_html( sprintf( __( 'The last lookup through MentorSync (%1$s) failed: %2$s. ANAF was used directly.', 'mentorsync-cui' ), wp_date( 'd.m.Y H:i', $status['at'] ), $reason ) ) . '</strong>';
+			$desc .= '<br><strong style="color:#b32d2e">' . esc_html( sprintf( __( 'The last lookup through MentorSync (%1$s) failed: %2$s. ANAF was used directly.', 'facturare-firma-cui-anaf' ), wp_date( 'd.m.Y H:i', $status['at'] ), $reason ) ) . '</strong>';
 		}
 		return $desc;
 	}

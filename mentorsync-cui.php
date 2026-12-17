@@ -1,9 +1,9 @@
 <?php
 /**
- * Plugin Name:       MentorSync CUI
+ * Plugin Name:       Facturare pe firmă cu CUI din ANAF for WooCommerce
  * Plugin URI:        https://mentorsync.ro/date-firme
  * Description:       Romanian company lookup for WooCommerce checkout: the customer types the CUI, and the company name, trade register number and registered address are filled in from ANAF's public service. Wrong CUIs and dissolved companies are refused.
- * Version:           1.2.0
+ * Version:           1.2.1
  * Requires at least: 6.4
  * Requires PHP:      7.4
  * Requires Plugins:  woocommerce
@@ -13,13 +13,13 @@
  * Author URI:        https://mentorsync.ro/
  * License:           GPL-2.0-or-later
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
- * Text Domain:       mentorsync-cui
+ * Text Domain:       facturare-firma-cui-anaf
  * Domain Path:       /languages
  */
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'MENTORSYNC_CUI_VERSION', '1.2.0' );
+define( 'MENTORSYNC_CUI_VERSION', '1.2.1' );
 define( 'MENTORSYNC_CUI_URL', plugin_dir_url( __FILE__ ) );
 
 require_once __DIR__ . '/includes/class-anaf.php';
@@ -39,7 +39,7 @@ add_action(
 add_action(
 	'init',
 	function () {
-		load_plugin_textdomain( 'mentorsync-cui', false, dirname( plugin_basename( __FILE__ ) ) . '/languages' );
+		load_plugin_textdomain( 'facturare-firma-cui-anaf', false, dirname( plugin_basename( __FILE__ ) ) . '/languages' );
 	}
 );
 

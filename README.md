@@ -1,4 +1,4 @@
-# MentorSync CUI
+# Facturare pe firmă cu CUI din ANAF for WooCommerce
 
 Romanian company lookup for WooCommerce checkout. The customer types the company's CUI; the company name, trade register number (Reg. Com.) and registered address are filled in from ANAF's public web service.
 
@@ -18,7 +18,7 @@ Romanian company lookup for WooCommerce checkout. The customer types the company
 
 ## Install
 
-Download the zip from [Releases](../../releases) and upload it in WordPress under Plugins > Add New > Upload. Settings: WooCommerce > Settings > Advanced > Company CUI.
+Install from WordPress.org once approved (slug `facturare-firma-cui-anaf`), or download the zip from [Releases](../../releases) and upload it in WordPress under Plugins > Add New > Upload. Settings: WooCommerce > Settings > Advanced > Company CUI.
 
 Requires WordPress 6.4+, WooCommerce 8.9+, PHP 7.4+.
 

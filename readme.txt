@@ -1,10 +1,10 @@
-=== MentorSync CUI ===
+=== Facturare pe firmă cu CUI din ANAF for WooCommerce ===
 Contributors: mentorsync
-Tags: woocommerce, checkout, romania, anaf, cui
+Tags: facturare, cui, anaf, persoana juridica, woocommerce
 Requires at least: 6.4
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.2.0
+Stable tag: 1.2.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -12,7 +12,7 @@ The customer types the company's CUI at checkout; the company name, trade regist
 
 == Description ==
 
-For shops in Romania that issue invoices to companies (factură pe firmă).
+For shops in Romania that issue invoices to companies (factură pe firmă / persoană juridică). Made by MentorSync.
 
 * A "Company CUI" field on both the classic and the block checkout.
 * The CUI's control digit is checked before any lookup.
@@ -62,6 +62,9 @@ The CUI is still checked for a valid control digit, the order goes through, and 
 No. The company name follows the CUI; address fields are filled in only when they are empty.
 
 == Changelog ==
+
+= 1.2.1 =
+* Plugin name in Romanian, so shops find it by what they search for.
 
 = 1.2.0 =
 * Interface strings in English, with a Romanian translation included.
