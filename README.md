@@ -16,7 +16,13 @@ Clientul scrie CUI-ul firmei la checkout, iar **denumirea firmei, Reg. Com. și 
 
 ## Instalare
 
-Din WordPress.org, după aprobare (`facturare-firma-cui-anaf`), sau descarcă arhiva zip din [Releases](../../releases) și încarc-o în WordPress la Module > Adaugă > Încarcă modul. Setări: WooCommerce > Setări > Avansat > CUI firmă.
+Din WordPress.org, după aprobare (`facturare-firma-cui-anaf`), cu Composer:
+
+```bash
+composer require mentorsync/facturare-firma-cui-anaf
+```
+
+sau descarcă arhiva zip din [Releases](../../releases) și încarc-o în WordPress la Module > Adaugă > Încarcă modul. Setări: WooCommerce > Setări > Avansat > CUI firmă.
 
 Necesită WordPress 6.4+, WooCommerce 8.9+, PHP 7.4+.
 

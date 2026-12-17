@@ -4,7 +4,7 @@ Tags: facturare, cui, anaf, persoana juridica, woocommerce
 Requires at least: 6.4
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.2.2
+Stable tag: 1.2.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -62,6 +62,9 @@ The CUI is still checked for a valid control digit, the order goes through, and 
 No. The company name follows the CUI; address fields are filled in only when they are empty.
 
 == Changelog ==
+
+= 1.2.3 =
+* Can be installed with Composer (mentorsync/facturare-firma-cui-anaf).
 
 = 1.2.2 =
 * Plugin description in the plugin header is translated; longer readme.
