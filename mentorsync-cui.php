@@ -4,7 +4,7 @@
  * Plugin URI:        https://mentorsync.ro/date-firme
  * Plugin ID:         did:plc:npccvkseno4at5qadymqyyd4
  * Description:       Romanian company lookup for WooCommerce checkout: the customer types the CUI, and the company name, trade register number and registered address are filled in from ANAF's public service. Wrong CUIs and dissolved companies are refused.
- * Version:           1.2.4
+ * Version:           1.2.5
  * Requires at least: 6.4
  * Requires PHP:      7.4
  * Requires Plugins:  woocommerce
@@ -20,7 +20,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'MENTORSYNC_CUI_VERSION', '1.2.4' );
+define( 'MENTORSYNC_CUI_VERSION', '1.2.5' );
 define( 'MENTORSYNC_CUI_URL', plugin_dir_url( __FILE__ ) );
 
 require_once __DIR__ . '/includes/class-anaf.php';
